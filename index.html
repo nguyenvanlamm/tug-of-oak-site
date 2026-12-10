@@ -104,23 +104,27 @@
   a { color: var(--rope); }
   a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--paper); color: #2A2118; font-weight: 700; padding: 10px 14px; border-radius: 8px; }
+  .skip:focus { top: 12px; }
+  .site-head { background: var(--leaf-hi); }
   .top-band { background: linear-gradient(180deg, var(--leaf-hi) 0%, var(--leaf) 100%); }
-  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
   .sign {
     display: inline-block; background: var(--plank); color: #FFF8EA; text-decoration: none;
     font: 800 20px/1 var(--head); letter-spacing: 0.02em; padding: 9px 14px; border-radius: 6px;
     box-shadow: 0 3px 0 var(--plank-lo); white-space: nowrap;
   }
-  nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a { display: inline-block; margin-left: 8px; padding: 10px 6px; color: var(--muted); text-decoration: none; font-size: 15px; }
   nav a:hover { color: var(--rope); }
   h1, h2, h3 { font-family: var(--head); font-weight: 800; letter-spacing: -0.005em; }
   .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 28px 0 56px; }
   .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.04; margin: 0 0 18px; }
   .hero h1 em { font-style: normal; color: var(--rope); }
+  .kicker { font: 800 13px/1.4 var(--head); color: var(--rope); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 14px; }
   .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 32em; }
   .soon {
     display: inline-block; background: var(--paper); color: #2A2118; font-weight: 700;
-    padding: 14px 22px; border-radius: 10px; box-shadow: 0 3px 0 var(--plank-lo);
+    padding: 13px 21px; border-radius: 10px; border: 2px dashed var(--plank);
   }
   .soon small { display: block; font-weight: 500; font-size: 13px; opacity: 0.8; }
   .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
@@ -142,32 +146,51 @@
   .boughs { columns: 2 14em; column-gap: 24px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
   .boughs li { padding: 4px 0; break-inside: avoid; }
   .boughs b { color: var(--ink); font-weight: 600; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 20px; justify-content: center; margin: 32px 0 0; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6); }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
   details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   details:first-of-type { border-top: 1px solid var(--line); }
   summary { cursor: pointer; font-weight: 600; }
   details p { margin: 8px 0 0; color: var(--muted); }
   .final { text-align: center; padding: 64px 0; background: linear-gradient(180deg, var(--leaf) 0%, var(--leaf-lo) 70%, #57793F 100%); border-top: 0; }
   .final p { color: var(--ink); max-width: 34em; margin: 0 auto 24px; }
+  .share {
+    display: inline-block; margin-top: 18px; background: var(--plank); color: #FFF8EA; text-decoration: none; border: 0; cursor: pointer;
+    font: 800 17px/1 var(--head); padding: 12px 18px; border-radius: 8px; box-shadow: 0 3px 0 var(--plank-lo);
+  }
+  .share:hover { background: #B7824B; }
+  .share:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
   footer { background: var(--leaf-hi); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   footer a { color: var(--paper); }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; padding-top: 8px; }
     .grid3 { grid-template-columns: 1fr; }
+    .lede { font-size: 17px; margin-bottom: 22px; }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (max-width: 400px) {
     nav a:first-child { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="top-band">
-<div class="wrap">
-  <header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap top">
     <a class="sign" href="./">Tug of Oak</a>
     <nav aria-label="Site"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="support.html">Support</a></nav>
-  </header>
+  </div>
+</header>
 
+<main id="main">
+<div class="top-band">
+<div class="wrap">
   <div class="hero">
     <div>
+      <p class="kicker">A one-finger rope puzzle for iPhone and iPad</p>
       <h1>One rope, one crank. <em>Every tug moves the yard.</em></h1>
       <p class="lede">The treehouse club has one summer rule: no feet on the grass until the streetlights come on. So the lunchbox, the comics and the walkie-talkies come up on a single rope with a red hook. Wrap it around branches and fence posts, let go on a ring, and the crank drags whatever the rope holds.</p>
       <span class="soon" role="note">Coming soon to the App Store<small>iPhone and iPad · free to play with one optional in-app purchase</small></span>
@@ -193,7 +216,6 @@
           <circle r="3" fill="#3B3B3B"/>
         </g>
         <path d="M150 52 h22 l-4 14 h-14 Z" fill="#C79A5B"/>
-        <path d="M206 92 l8 26 l6 -4" stroke="#4E3520" stroke-width="3" fill="none"/>
         <rect y="262" width="400" height="58" fill="#6E9A3F"/>
         <path d="M0 262 H400" stroke="#557A30" stroke-width="3"/>
         <g>
@@ -251,7 +273,7 @@
   </div>
 </section>
 
-<section>
+<section id="boughs">
   <div class="wrap">
     <h2>96 errands, eight boughs</h2>
     <p class="intro">Each bough of the oak is a higher platform with a wider view of the yard and one new thing to pull. Boughs 1 to 3, 36 errands, are free, and Boughs 2 and 3 open once you clear 9 of the 12 errands on the bough below, so one hard errand never stops you. The Upper Boughs opens Bough 4 as soon as you buy it; Boughs 5 to 8 then open the same way, each after 9 of the 12 errands below it.</p>
@@ -261,6 +283,10 @@
       <li><b>Garage Side</b> · levers tied to doors</li><li><b>Fence Gap</b> · two things to fetch at once</li>
       <li><b>Wash Line</b> · a pulley line and a seesaw</li><li><b>The Crown</b> · everything at once</li>
     </ol>
+    <div class="shots">
+      <figure><img src="img/tug-320.webp" srcset="img/tug-320.webp 320w, img/tug-640.webp 640w" sizes="(max-width: 800px) 44vw, 260px" width="640" height="1391" loading="lazy" decoding="async" alt="An errand in the game: the rope runs down from the bicycle-wheel winch and wraps the gate's knob, so one tug swings the gate open. Spyglass and Unwind buttons sit at the bottom."><figcaption>One tug and the gate swings open.</figcaption></figure>
+      <figure><img src="img/boughs-320.webp" srcset="img/boughs-320.webp 320w, img/boughs-640.webp 640w" sizes="(max-width: 800px) 44vw, 260px" width="640" height="1391" loading="lazy" decoding="async" alt="The oak map in the game: eight plank boughs from Shed Side at the bottom to The Crown at the top, with bottle caps earned on the free boughs and an orange tag marking The Upper Boughs."><figcaption>The oak map: eight boughs, 96 errands.</figcaption></figure>
+    </div>
     <div class="grid3" style="margin-top:28px">
       <div class="card"><h3>Spyglass</h3><p>Not sure where to start? The Spyglass marks the knobs and the ring for the next tug, and leaves the rest to you. Earned by playing.</p></div>
       <div class="card"><h3>Unwind</h3><p>A tug went wrong? Unwind puts the yard back as it was and gives the tug back. Earned by playing.</p></div>
@@ -287,9 +313,11 @@
     <h2>The ladder goes up soon.</h2>
     <p>Tug of Oak is coming soon to the App Store for iPhone and iPad. Free to play with one optional in-app purchase, and nothing to sign up for.</p>
     <span class="soon" role="note">Coming soon to the App Store</span>
+    <div><a class="share" href="mailto:?subject=Tug%20of%20Oak%2C%20a%20rope%20puzzle&amp;body=A%20one-finger%20rope%20puzzle%20for%20iPhone%20and%20iPad%2C%20coming%20soon%3A%20https%3A%2F%2Fnguyenvanlamm.github.io%2Ftug-of-oak-site%2F">Tell a friend</a></div>
     <p style="margin-top:20px"><a href="support.html#how-to-play" style="color:#FFF8EA">Read how to play</a></p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -297,5 +325,20 @@
     <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a></span>
   </div>
 </footer>
+<script>
+  // Tell a friend: the share sheet where the browser has one, else the mailto link. Nothing is sent to us.
+  (function () {
+    var link = document.querySelector('.share');
+    if (!link || !navigator.share) return;
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      navigator.share({
+        title: 'Tug of Oak',
+        text: 'A one-finger rope puzzle for iPhone and iPad, coming soon.',
+        url: 'https://nguyenvanlamm.github.io/tug-of-oak-site/'
+      }).catch(function () {});
+    });
+  })();
+</script>
 </body>
 </html>
