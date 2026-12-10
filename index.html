@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tug of Oak: a rope puzzle up in the treehouse</title>
+<meta name="description" content="A one-finger rope puzzle for iPhone and iPad. Wrap the rope, let go on a ring, and every tug drags the backyard into place so the treehouse club can haul up its things. Coming soon to the App Store. No ads, no account.">
+<link rel="canonical" href="https://nguyenvanlamm.github.io/tug-of-oak-site/">
+<meta name="theme-color" content="#2F4A2A">
+<meta property="og:site_name" content="Tug of Oak">
+<meta property="og:title" content="Tug of Oak: a rope puzzle up in the treehouse">
+<meta property="og:description" content="Wrap the rope, let go on a ring, and every tug drags the backyard into place. Coming soon to the App Store for iPhone and iPad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nguyenvanlamm.github.io/tug-of-oak-site/">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F4A2A'/%3E%3Cpath d='M9 4V17' stroke='%23D8B77A' stroke-width='2.6'/%3E%3Cpath d='M9 17C9 24 15 26 18 22' fill='none' stroke='%23D2402F' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='20' r='3.2' fill='none' stroke='%23F4EBD8' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoGame",
+ "@id": "https://nguyenvanlamm.github.io/tug-of-oak-site/#game",
+ "name": "Tug of Oak",
+ "url": "https://nguyenvanlamm.github.io/tug-of-oak-site/",
+ "description": "A one-finger rope puzzle for iPhone and iPad: wrap a hooked rope around branches, posts and corners, let go on a ring, and each tug of the crank drags doors, gates and wagons so the treehouse club can haul its things up the oak.",
+ "genre": "Puzzle",
+ "gamePlatform": ["iPhone", "iPad"],
+ "operatingSystem": "iOS",
+ "inLanguage": "en",
+ "isAccessibleForFree": true
+}
+</script>
+<style>
+  /* Summer afternoon in a backyard oak: leaf shade, plank wood, a rope and a red hook. */
+  :root {
+    --leaf-hi: #24381F; --leaf: #2F4A2A; --leaf-lo: #3D5E35; --plank: #A9743F; --plank-lo: #7A4F27;
+    --rope: #D8B77A; --hook: #D2402F; --paper: #F4EBD8; --grass: #6E9A3F; --sky: #BFE0EA;
+    --ink: #F4EBD8; --muted: #CFD8C2; --line: rgba(244, 235, 216, 0.16);
+    --head: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; color: var(--ink); background: var(--leaf); font: 17px/1.6 var(--sans); }
+  a { color: var(--rope); }
+  a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+  .top-band { background: linear-gradient(180deg, var(--leaf-hi) 0%, var(--leaf) 100%); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+  .sign {
+    display: inline-block; background: var(--plank); color: #FFF8EA; text-decoration: none;
+    font: 800 20px/1 var(--head); letter-spacing: 0.02em; padding: 9px 14px; border-radius: 6px;
+    box-shadow: 0 3px 0 var(--plank-lo); white-space: nowrap;
+  }
+  nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--rope); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; letter-spacing: -0.005em; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 28px 0 56px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.04; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--rope); }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 32em; }
+  .soon {
+    display: inline-block; background: var(--paper); color: #2A2118; font-weight: 700;
+    padding: 14px 22px; border-radius: 10px; box-shadow: 0 3px 0 var(--plank-lo);
+  }
+  .soon small { display: block; font-weight: 500; font-size: 13px; opacity: 0.8; }
+  .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+  .trust li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border: 2px solid var(--hook); border-radius: 50%; vertical-align: 0; }
+  .scene { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6); }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .scene figcaption { background: var(--leaf-hi); color: var(--muted); font-size: 14px; padding: 10px 16px; }
+  section { padding: 52px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; margin: 0 0 10px; }
+  .intro { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: rgba(36, 56, 31, 0.6); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { font-size: 22px; margin: 8px 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .num { font: 800 13px/1 var(--head); color: var(--rope); letter-spacing: 0.12em; }
+  .words { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .words li { font: 700 17px/1 var(--head); padding: 9px 13px; border-radius: 8px; border: 1px solid var(--line); background: rgba(36, 56, 31, 0.6); }
+  .words .win { background: var(--paper); color: #2A2118; border-color: var(--paper); }
+  .boughs { columns: 2 14em; column-gap: 24px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+  .boughs li { padding: 4px 0; break-inside: avoid; }
+  .boughs b { color: var(--ink); font-weight: 600; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; color: var(--muted); }
+  .final { text-align: center; padding: 64px 0; background: linear-gradient(180deg, var(--leaf) 0%, var(--leaf-lo) 70%, #57793F 100%); border-top: 0; }
+  .final p { color: var(--ink); max-width: 34em; margin: 0 auto 24px; }
+  footer { background: var(--leaf-hi); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--paper); }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-top: 8px; }
+    .grid3 { grid-template-columns: 1fr; }
+    nav a:first-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="top-band">
+<div class="wrap">
+  <header class="top">
+    <a class="sign" href="./">Tug of Oak</a>
+    <nav aria-label="Site"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="support.html">Support</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>One rope, one crank. <em>Every tug moves the yard.</em></h1>
+      <p class="lede">The treehouse club has one summer rule: no feet on the grass until the streetlights come on. So the lunchbox, the comics and the walkie-talkies come up on a single rope with a red hook. Wrap it around branches and fence posts, let go on a ring, and the crank drags whatever the rope holds.</p>
+      <span class="soon" role="note">Coming soon to the App Store<small>iPhone and iPad · free to play with one optional in-app purchase</small></span>
+      <ul class="trust" aria-label="At a glance">
+        <li>No ads</li><li>No account</li><li>No timer</li><li>Plays offline</li>
+      </ul>
+    </div>
+    <figure class="scene">
+      <svg viewBox="0 0 400 320" role="img" aria-labelledby="scene-title">
+        <title id="scene-title">A backyard seen from the side: a rope with a red hook runs down from a treehouse crank, wraps a branch knob and pulls up the roller door of a garden shed, with a lunchbox inside</title>
+        <rect width="400" height="320" fill="#BFE0EA"/>
+        <g fill="#2F4A2A">
+          <ellipse cx="60" cy="18" rx="120" ry="52"/><ellipse cx="220" cy="6" rx="130" ry="40"/><ellipse cx="370" cy="24" rx="90" ry="48"/>
+        </g>
+        <rect x="18" y="40" width="34" height="280" fill="#6B4A2E"/>
+        <path d="M52 112 C 90 104, 120 106, 150 116" stroke="#6B4A2E" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <circle cx="132" cy="112" r="6" fill="#5A3D24"/>
+        <rect x="40" y="64" width="190" height="12" rx="2" fill="#A9743F"/>
+        <rect x="40" y="76" width="190" height="4" fill="#7A4F27"/>
+        <g transform="translate(196 52)">
+          <circle r="14" fill="none" stroke="#3B3B3B" stroke-width="3"/>
+          <path d="M-14 0H14M0 -14V14M-10 -10L10 10M-10 10L10 -10" stroke="#8C8C8C" stroke-width="1"/>
+          <circle r="3" fill="#3B3B3B"/>
+        </g>
+        <path d="M150 52 h22 l-4 14 h-14 Z" fill="#C79A5B"/>
+        <path d="M206 92 l8 26 l6 -4" stroke="#4E3520" stroke-width="3" fill="none"/>
+        <rect y="262" width="400" height="58" fill="#6E9A3F"/>
+        <path d="M0 262 H400" stroke="#557A30" stroke-width="3"/>
+        <g>
+          <rect x="230" y="176" width="130" height="86" fill="#8E6A45"/>
+          <path d="M222 178 L295 140 L368 178 Z" fill="#5E4330"/>
+          <rect x="246" y="190" width="98" height="40" fill="#3A2A1D"/>
+          <rect x="262" y="210" width="26" height="16" rx="3" fill="#4F86B8"/>
+          <rect x="268" y="205" width="14" height="5" rx="2" fill="none" stroke="#2F5E87" stroke-width="2"/>
+          <g fill="#B9B3A6"><rect x="246" y="230" width="98" height="32"/></g>
+          <path d="M246 236 H344 M246 242 H344 M246 248 H344 M246 254 H344" stroke="#9A9488" stroke-width="1.4"/>
+          <circle cx="295" cy="258" r="4.5" fill="none" stroke="#3B3B3B" stroke-width="2"/>
+        </g>
+        <g fill="#C0392B">
+          <circle cx="372" cy="250" r="5"/><circle cx="384" cy="244" r="4.5"/><circle cx="392" cy="254" r="5"/>
+        </g>
+        <path d="M374 262 C 370 240, 396 236, 398 262 Z" fill="#3D5E35"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M196 52 L136 118 L295 254" stroke="#D8B77A" stroke-width="4"/>
+          <path d="M196 52 L136 118 L295 254" stroke="#9C7C45" stroke-width="4" stroke-dasharray="2 6"/>
+        </g>
+        <path d="M290 250 c 0 10 10 10 10 2" stroke="#D2402F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M300 212 v -18 l -5 6 m 5 -6 l 5 6" stroke="#F4EBD8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-opacity="0.9"/>
+      </svg>
+      <figcaption>Hook the ring at the foot of the shed door, and the tug rolls the door up.</figcaption>
+    </figure>
+  </div>
+</div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The rope is the tool, not just the path.</h2>
+    <p class="intro">Each errand is a small backyard: a shed, a gate, a porch bench, a wagon on the patio steps. The thing the club wants is always out of reach until you move the yard around it.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">WRAP</span><h3>The rope bends where you lead it</h3><p>Drag the hook around branch knobs, fence posts and shed corners. The rope pulls taut against everything it passes.</p></div>
+      <div class="card"><span class="num">TUG</span><h3>Let go on a ring</h3><p>The bicycle-wheel crank gives one tug. The rope shortens and drags every movable thing it is wrapped around: a roller door rolls up, a gate swings, a wagon slides off the step.</p></div>
+      <div class="card"><span class="num">CHOOSE THE SIDE</span><h3>A knob works like a pulley</h3><p>Run the rope around one side of a knob and the gate pulls open. Run it around the other and the same tug pulls it shut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">Portrait, one finger, two to four tugs an errand.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><h3>Drag the hook</h3><p>Lead the red hook across the yard. Tap the crank any time to reel it back for free.</p></div>
+      <div class="card"><span class="num">02</span><h3>Tug and watch the sweep</h3><p>When the rope snaps taut, it sweeps across the yard. Keep it clear of the roses, the hot grill, the fresh paint and the stacked pots.</p></div>
+      <div class="card"><span class="num">03</span><h3>Bring it up</h3><p>The last tug hooks the handle and the item rises to the basket. Use fewer tugs to earn up to three bottle caps.</p></div>
+    </div>
+    <p class="intro" style="margin:28px 0 12px">Five ways an errand can go wrong, and the one you want:</p>
+    <ul class="words" aria-label="Results">
+      <li>Frayed!</li><li>Singed!</li><li>Fresh paint!</li><li>Crash!</li><li>Out of tugs</li><li class="win">Lunchbox is up.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>96 errands, eight boughs</h2>
+    <p class="intro">Each bough of the oak is a higher platform with a wider view of the yard and one new thing to pull. Clear 9 of a bough's 12 errands and the next one opens, so one hard errand never stops you. Boughs 1 to 3, 36 errands, are free.</p>
+    <ol class="boughs">
+      <li><b>Shed Side</b> · roller doors and the rose bush</li><li><b>Bean Poles</b> · gates, lids and fresh paint</li>
+      <li><b>Patio Steps</b> · wagons that drop off the step</li><li><b>Swing Corner</b> · a tire swing and a hot grill</li>
+      <li><b>Garage Side</b> · levers tied to doors</li><li><b>Fence Gap</b> · two things to fetch at once</li>
+      <li><b>Wash Line</b> · a pulley line and a seesaw</li><li><b>The Crown</b> · everything at once</li>
+    </ol>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><h3>Spyglass</h3><p>Not sure where to start? The Spyglass marks the knobs and the ring for the next tug, and leaves the rest to you. Earned by playing.</p></div>
+      <div class="card"><h3>Unwind</h3><p>A tug went wrong? Unwind puts the yard back as it was and gives the tug back. Earned by playing.</p></div>
+      <div class="card"><h3>Skip for now</h3><p>After three misses on the same errand you can move on and come back to it later. Always free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is Tug of Oak free?</summary><p>It is free to play with one optional in-app purchase. Boughs 1 to 3 (36 errands) are free. The Upper Boughs is a one-time purchase that adds boughs 4 to 8, another 60 errands.</p></details>
+    <details><summary>Are there ads?</summary><p>No. There are no ads, no ad networks and no rewarded videos, and nothing to buy that removes them.</p></details>
+    <details><summary>Do I need an account or an internet connection?</summary><p>No. The game plays offline and keeps your progress on your device. It only talks to Apple's App Store for purchases. See the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>Are there lives, energy, coins or a timer?</summary><p>No. Trying again is always free and instant, and there is no clock. Bottle caps are a score, not a currency. Spyglass and Unwind are earned by playing and are never sold.</p></details>
+    <details><summary>What if I get stuck?</summary><p>Use a Spyglass to see the next tug, Unwind the last one, skip the errand after three misses, or open the next bough once you have cleared 9 of 12.</p></details>
+    <details><summary>Which devices does it run on?</summary><p>Tug of Oak is made for iPhone and iPad, played in portrait with one finger.</p></details>
+    <details><summary>Who do I write to?</summary><p>Write to <a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a>, or see the <a href="support.html">support page</a>.</p></details>
+  </div>
+</section>
+
+<section id="get" class="final">
+  <div class="wrap">
+    <h2>The ladder goes up soon.</h2>
+    <p>Tug of Oak is coming soon to the App Store for iPhone and iPad. Free to play with one optional in-app purchase, and nothing to sign up for.</p>
+    <span class="soon" role="note">Coming soon to the App Store</span>
+    <p style="margin-top:20px"><a href="support.html#how-to-play" style="color:#FFF8EA">Read how to play</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Tug of Oak</span>
+    <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
