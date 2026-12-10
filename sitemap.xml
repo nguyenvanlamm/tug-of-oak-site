@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://nguyenvanlamm.github.io/tug-of-oak-site/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <image:image><image:loc>https://nguyenvanlamm.github.io/tug-of-oak-site/img/tug-640.webp</image:loc></image:image>
+    <image:image><image:loc>https://nguyenvanlamm.github.io/tug-of-oak-site/img/boughs-640.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://nguyenvanlamm.github.io/tug-of-oak-site/support.html</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nguyenvanlamm.github.io/tug-of-oak-site/privacy.html</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

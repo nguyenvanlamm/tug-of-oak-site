@@ -1,0 +1,23 @@
+# Tug of Oak
+
+> Tug of Oak is a one-finger rope puzzle for iPhone and iPad, coming soon to the App Store. A treehouse club hauls its things up a backyard oak on one rope with a red hook: wrap the rope around branch knobs, fence posts and shed corners, let go on a ring, and each tug of the crank drags whatever the rope is wrapped around, so doors roll up, gates swing and wagons slide. Free to play with one optional in-app purchase; no ads, no tracking, no account.
+
+Key facts:
+
+- Platform: iPhone and iPad (iOS), portrait, one finger. Not released yet: coming soon to the App Store; there is no store link yet. English only.
+- Core rule: drag the hook to wrap the rope, then let go on a ring for one tug. The rope shortens and drags every movable thing it wraps; a knob works like a pulley, so the side you pass it on decides whether a gate is pulled open or shut. When the rope snaps taut it sweeps the yard: touching roses, the hot grill, fresh paint or stacked pots loses the errand ("Frayed!", "Singed!", "Fresh paint!", "Crash!"), and so does running out of tugs.
+- An errand takes two to four tugs. Hook the item the club wants and the last tug lifts it into the basket ("Lunchbox is up."). Fewer tugs earn more bottle caps, up to three. No timer, no lives, no energy, no coins.
+- Content: 96 errands in eight boughs of 12 (Shed Side, Bean Poles, Patio Steps, Swing Corner, Garage Side, Fence Gap, Wash Line, The Crown). Boughs 1 to 3 (36 errands) are free; Boughs 2 and 3 open after 9 of the 12 errands of the bough below.
+- The Upper Boughs: the one optional one-time in-app purchase, adding Boughs 4 to 8 (60 errands). Bough 4 opens as soon as it is bought; Boughs 5 to 8 each open after 9 of the 12 errands of the bough below.
+- Help: Spyglass marks the knobs and the ring for the next tug; Unwind takes the last tug back. Both are earned by playing and never sold. After three misses on one errand, "Skip for now" moves you on, always free.
+- Privacy: no data collected. No ads, no analytics, no tracking, no account. The game only connects to Apple's App Store for the purchase. Progress, settings and the purchase record stay on the device; Reset progress keeps Spyglass and Unwind counts, gifts already received and The Upper Boughs.
+
+## Pages
+
+- [Tug of Oak home](https://nguyenvanlamm.github.io/tug-of-oak-site/): what the game is, how a tug works, the eight boughs, and FAQ
+- [Support](https://nguyenvanlamm.github.io/tug-of-oak-site/support.html): contact, how to play, purchases and restoring, progress
+- [Privacy Policy](https://nguyenvanlamm.github.io/tug-of-oak-site/privacy.html): what the game stores on the device and what it never collects
+
+## Contact
+
+- [Email](mailto:lamnv260398@gmail.com): support and questions
